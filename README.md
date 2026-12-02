@@ -92,7 +92,7 @@ With PostgreSQL running and the connection environment variables set in your bac
 .\mvnw.cmd verify
 ```
 
-Integration tests use a separate `todo_test` schema and roll back task changes.
+Integration tests use a separate `todo_test` schema and roll back task changes..
 
 From the frontend directory:
 
