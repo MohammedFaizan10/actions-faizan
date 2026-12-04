@@ -62,6 +62,13 @@ jobs:
 
       - name: Run Maven Tests and Build
         working-directory: backend
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_NAME: todo_test
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+          DB_SSLMODE: disable
         run: ./mvnw -B -ntp verify
 
       - name: Validate Backend Docker Image
