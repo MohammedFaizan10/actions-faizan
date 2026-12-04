@@ -1,3 +1,4 @@
+```yaml
 name: Backend CI/CD
 
 on:
@@ -21,9 +22,27 @@ permissions:
   contents: read
 
 jobs:
+  # ==========================================
+  # JOB 1: BACKEND CI
+  # ==========================================
   backend-ci:
     name: Backend Build and Validation
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: todo_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d todo_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Checkout Repository
@@ -43,6 +62,13 @@ jobs:
       - name: Run Maven Tests and Build
         working-directory: backend
         run: ./mvnw -B -ntp verify
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_NAME: todo_test
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+          DB_SSLMODE: disable
 
       - name: Validate Backend Docker Image
         run: |
@@ -50,6 +76,9 @@ jobs:
             -t todo-backend:${{ github.sha }} \
             ./backend
 
+  # ==========================================
+  # JOB 2: BACKEND DEPLOYMENT
+  # ==========================================
   backend-deploy:
     name: Deploy Backend to Vercel
     needs: backend-ci
@@ -57,7 +86,7 @@ jobs:
 
     if: |
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      github.event_name == 'workflow_dispatch'
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
 
     steps:
       - name: Checkout Repository
@@ -94,3 +123,4 @@ jobs:
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_BACKEND_PROJECT_ID }}
+```
