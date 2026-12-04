@@ -3,8 +3,8 @@ spring:
     name: todo-backend
 
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:todo_app}
-    username: ${DB_USERNAME:todo_app}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:neondb}
+    username: ${DB_USERNAME:neondb_owner}
     password: ${DB_PASSWORD}
     hikari:
       connection-timeout: 10000
