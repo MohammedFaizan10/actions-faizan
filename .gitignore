@@ -7,3 +7,6 @@
 .vscode/
 *.log
 *.pid
+backend/.env.neon
+.vercel
+.env*
