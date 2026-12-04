@@ -21,6 +21,7 @@ permissions:
   contents: read
 
 jobs:
+
   # ==========================================
   # JOB 1: BACKEND CI
   # ==========================================
@@ -44,11 +45,12 @@ jobs:
           --health-retries 5
 
     steps:
+
       - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -61,13 +63,6 @@ jobs:
       - name: Run Maven Tests and Build
         working-directory: backend
         run: ./mvnw -B -ntp verify
-        env:
-          DB_HOST: localhost
-          DB_PORT: 5432
-          DB_NAME: todo_test
-          DB_USERNAME: postgres
-          DB_PASSWORD: postgres
-          DB_SSLMODE: disable
 
       - name: Validate Backend Docker Image
         run: |
@@ -88,6 +83,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
 
     steps:
+
       - name: Checkout Repository
         uses: actions/checkout@v4
 
