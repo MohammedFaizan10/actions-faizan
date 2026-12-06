@@ -14,9 +14,20 @@ FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
+RUN java -Djarmode=tools -jar app.jar extract --destination extracted && rm app.jar
+
+WORKDIR /app/extracted
+
+RUN java -XX:ArchiveClassesAtExit=app.jsa \
+  -Dspring.context.exit=onRefresh \
+  -Dspring.flyway.enabled=false \
+  -Dspring.jpa.hibernate.ddl-auto=none \
+  -Dspring.jpa.database=POSTGRESQL \
+  -Dspring.jpa.properties.hibernate.boot.allow_jdbc_metadata_access=false \
+  -Dspring.datasource.hikari.initialization-fail-timeout=-1 \
+  -DDB_PASSWORD=dummy \
+  -jar app.jar
 
 EXPOSE 8080
 
-ENV PORT=8080
-
-ENTRYPOINT ["sh", "-c", "java -jar app.jar --server.address=0.0.0.0 --server.port=${PORT}"]
+ENTRYPOINT ["java", "-XX:SharedArchiveFile=app.jsa", "-XX:TieredStopAtLevel=1", "-jar", "app.jar"]

@@ -1,0 +1,4 @@
+target/
+.env*
+.vercel/
+.mvn/wrapper/maven-wrapper.jar

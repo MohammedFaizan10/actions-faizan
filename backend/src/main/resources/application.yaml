@@ -3,13 +3,14 @@ spring:
     name: todo-backend
 
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:todo_app}?sslmode=${DB_SSLMODE:require}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:todo_app}?sslmode=${DB_SSLMODE:require}&connectTimeout=10&socketTimeout=15
     username: ${DB_USERNAME:todo_app}
     password: ${DB_PASSWORD}
     hikari:
-      connection-timeout: 20000
+      connection-timeout: 15000
       minimum-idle: 0
       maximum-pool-size: 5
+      idle-timeout: 120000
       max-lifetime: 300000
 
   jpa:
@@ -19,7 +20,7 @@ spring:
 
   flyway:
     enabled: true
-    url: jdbc:postgresql://${DB_DIRECT_HOST:${DB_HOST:localhost}}:${DB_PORT:5432}/${DB_NAME:todo_app}?sslmode=${DB_SSLMODE:require}
+    url: jdbc:postgresql://${DB_DIRECT_HOST:${DB_HOST:localhost}}:${DB_PORT:5432}/${DB_NAME:todo_app}?sslmode=${DB_SSLMODE:require}&connectTimeout=10&socketTimeout=15
     user: ${DB_USERNAME:todo_app}
     password: ${DB_PASSWORD}
 
